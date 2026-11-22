@@ -1,14 +1,11 @@
-output "web_public_ip" {
-  description = "IP publique de l'instance web"
-  value       = module.web.public_ip
+output "vpc_id" {
+  value = module.vpc.vpc_id
 }
 
-output "web_instance_id" {
-  description = "Identifiant de l'instance (utilise par les scripts stop/start)"
-  value       = module.web.instance_id
+output "alb_dns_name" {
+  value = aws_lb.web.dns_name
 }
 
-output "ssh_command" {
-  description = "Commande de connexion"
-  value       = "ssh -i ~/.ssh/medilab admin@${module.web.public_ip}"
+output "target_group_arn" {
+  value = aws_lb_target_group.web.arn
 }
