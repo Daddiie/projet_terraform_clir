@@ -22,3 +22,54 @@ resource "aws_key_pair" "main" {
   key_name   = "${local.name}-key"
   public_key = file(pathexpand(var.ssh_public_key_path))
 }
+
+resource "aws_security_group" "alb" {
+  name   = "medilab-${var.environment}-alb"
+  vpc_id = module.vpc.vpc_id
+
+  ingress {
+    from_port  = 80
+    to_port    = 80
+    protocol   = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+
+resource "aws_security_group" "web" {
+  name   = "medilab-${var.environment}-web"
+  vpc_id = module.vpc.vpc_id
+
+  ingress {
+    from_port      = 80
+    to_port        = 80
+    protocol       = "tcp"
+    security_groups = [aws_security_group.alb.id]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+
+resource "aws_launch_template" "web" {
+  name_prefix            = "medilab-${var.environment}-"
+  image_id               = data.aws_ami.debian.id
+  instance_type          = var.instance_type
+  vpc_security_group_ids = [aws_security_group.web.id]
+  user_data              = base64encode(file("${path.module}/bootstrap.sh"))
+
+  tag_specifications {
+    resource_type = "instance"
+    tags          = { Name = "medilab-${var.environment}-web" }
+  }
+}
