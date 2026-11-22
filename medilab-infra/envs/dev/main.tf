@@ -33,12 +33,13 @@ resource "aws_key_pair" "main" {
 module "web" {
   source = "git::https://github.com/Daddiie/terraform-medilab-cli-ec2-server.git?ref=v1.0.0"
 
-  name          = "${var.environment}-web"
-  ami_id        = data.aws_ami.debian.id
-  instance_type = var.instance_type
-  key_name      = aws_key_pair.main.key_name
-  admin_cidr    = local.my_cidr
-  open_ports    = [80]
+  name                   = "${var.environment}-web"
+  enable_monitoring_port = true
+  ami_id                 = data.aws_ami.debian.id
+  instance_type          = var.instance_type
+  key_name               = aws_key_pair.main.key_name
+  admin_cidr             = local.my_cidr
+  open_ports             = [80]
 }
 
 module "monitoring" {
