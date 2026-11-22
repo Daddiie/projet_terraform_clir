@@ -72,13 +72,21 @@ resource "aws_launch_template" "web" {
     resource_type = "instance"
     tags          = { Name = "medilab-${var.environment}-web" }
   }
+  iam_instance_profile {
+    name = var.instance_profile_name
+  }
+  metadata_options {
+    http_tokens = "required"
+  }
+
 }
 
 resource "aws_lb" "web" {
-  name               = "medilab-${var.environment}"
-  load_balancer_type = "application"
-  subnets            = module.vpc.public_subnets
-  security_groups    = [aws_security_group.alb.id]
+  name                       = "medilab-${var.environment}"
+  load_balancer_type         = "application"
+  subnets                    = module.vpc.public_subnets
+  security_groups            = [aws_security_group.alb.id]
+  drop_invalid_header_fields = true
 }
 
 resource "aws_lb_target_group" "web" {
@@ -113,6 +121,7 @@ resource "aws_autoscaling_group" "web" {
   vpc_zone_identifier = module.vpc.public_subnets
   target_group_arns   = [aws_lb_target_group.web.arn]
   health_check_type   = "ELB"
+  depends_on          = [aws_ssm_parameter.db_password]
 
   launch_template {
     id      = aws_launch_template.web.id

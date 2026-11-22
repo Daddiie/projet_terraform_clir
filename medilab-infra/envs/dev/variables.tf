@@ -31,3 +31,8 @@ variable "environment" {
   type        = string
 }
 
+variable "instance_profile_name" {
+  description = "Profil d'instance des serveurs web"
+  type        = string
+  default     = "LabInstanceProfile"
+}
