@@ -62,3 +62,11 @@ resource "local_file" "inventory" {
     monitoring_ip = module.monitoring.public_ip
   })
 }
+
+ressource "aws_launch_template" "web" {
+  name_prefix   = "medilab-${var.environment}"
+  image_id      = data.aws_ami.debian.id
+  instance_type = var.instance_type
+  vpc_security_group_ids = [aws_security_group.web.id]
+  user_data = base64(templatefile("${path.module}/bootstrap.sh", {db_password = var.db_password}))
+}
