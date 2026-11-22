@@ -15,15 +15,6 @@ terraform {
       version = "~> 2.5"
     }
   }
-
-
-  backend "s3" {
-    bucket       = "medilab-tfstate-cli"
-    key          = "medilab/terraform.tfstate"
-    region       = "us-east-1"
-    encrypt      = true
-    use_lockfile = true
-  }
 }
 
 provider "aws" {
@@ -31,9 +22,11 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project   = "medilab"
-      ManagedBy = "Terraform"
-      Owner     = var.owner
+      Project     = "medilab"
+      ManagedBy   = "Terraform"
+      Owner       = var.owner
+      Environment = var.environment
     }
   }
 }
+

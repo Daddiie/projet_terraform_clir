@@ -25,3 +25,9 @@ variable "ssh_public_key_path" {
   type        = string
   default     = "~/.ssh/medilab.pub"
 }
+
+variable "environment" {
+  description = "Nom de l'environment (dev, prod)"
+  type        = string
+}
+
