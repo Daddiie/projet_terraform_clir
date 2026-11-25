@@ -3,19 +3,22 @@
 ## Les secrets et où ils vivent 
 
 Secret   
+
 1 - Mot de passe applicatif    
 2 - Mot de passe pour la CI    
 3 - Identifiants AWS du lab    
 
 Où il vit
-1 - Parameter Store, `/medilab/<env>/db_password`, en SecureString (un chemin par environnement)
-2 - secret GitHub `DB_PASSWORD`
-3 - secrets GitHub `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN`
+
+1 - Parameter Store, `/medilab/<env>/db_password`, en SecureString (un chemin par environnement)     
+2 - secret GitHub `DB_PASSWORD`     
+3 - secrets GitHub `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN`     
 
 Qui le lit 
-1 - l'instance au démarrage, avec son profil IAM 
-2 - le workflow, via `TF_VAR_db_password` 
-3 - les workflows uniquement 
+
+1 - l'instance au démarrage, avec son profil IAM     
+2 - le workflow, via `TF_VAR_db_password`      
+3 - les workflows uniquement      
 
 Le mot de passe n'est jamais dans le code, le state, le user_data, l'historique Git ni les logs de CI.
 En local, on le tape avec `read -rsp` : il ne s'affiche pas et ne part pas dans l'historique du shell.
