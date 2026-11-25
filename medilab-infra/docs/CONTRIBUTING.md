@@ -1,4 +1,4 @@
-# Conventions d'équipe — Projet MediLab
+# Conventions d'équipe : Projet MediLab
 
 - Compte porteur AWS : Learner Lab de Camille (us-east-1), suppléant AWS : Lounick (ou Isaac).
 - Bucket S3 de state : medilab-tfstate-cli (versionné et chiffré, verrouillage natif use_lockfile = true; dynamodb_table est déprécié et non utilisé).
