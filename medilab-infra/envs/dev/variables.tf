@@ -30,14 +30,9 @@ variable "environment" {
   description = "Nom de l'environment (dev, prod)"
   type        = string
 }
-#variable "db_password" {
-# description = "Mot de passe applicatif, fourni par TF_VAR_db_password"
-# type        = string
-#ephemeral   = true
-#}
 
-variable "db_password" {
-  description = "Mot de passe applicatif (version naive)"
+variable "instance_profile_name" {
+  description = "Profil d'instance des serveurs web"
   type        = string
-  default     = "MediFuite-cli"
+  default     = "LabInstanceProfile"
 }
