@@ -23,7 +23,7 @@ resource "aws_key_pair" "main" {
   public_key = file(pathexpand(var.ssh_public_key_path))
 }
 
-resource "aws_security_group" "alb" {
+resource "aws_security_group" "lb" {
   name   = "medilab-${var.environment}-alb"
   vpc_id = module.vpc.vpc_id
 
@@ -50,7 +50,7 @@ resource "aws_security_group" "web" {
     from_port       = 80
     to_port         = 80
     protocol        = "tcp"
-    security_groups = [aws_security_group.alb.id]
+    security_groups = [aws_security_group.lb.id]
   }
 
   egress {
@@ -85,7 +85,7 @@ resource "aws_lb" "web" {
   name                       = "medilab-${var.environment}"
   load_balancer_type         = "application"
   subnets                    = module.vpc.public_subnets
-  security_groups            = [aws_security_group.alb.id]
+  security_groups            = [aws_security_group.lb.id]
   drop_invalid_header_fields = true
 }
 
