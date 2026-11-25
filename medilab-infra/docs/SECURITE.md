@@ -108,6 +108,6 @@ Les logs publics affichent l'ID du compte AWS (dans les ARN), `ADMIN_CIDR` et le
 
 ## Hygiène Git
 
-- `.gitignore` jamais allégé : `*.tfstate`, `*.tfvars`, `*.pem`, `.env`, inventaires générés.
-- Vérif : `git log --all -S '<valeur de test>'` et `git grep` ne trouvent rien.
-- Aucune valeur de mot de passe n'est recopiée dans la doc.
+- `.gitignore` jamais allégé : `*.tfstate`, `*.tfvars`, `*.pem`, `.env`, inventaires générés
+- Vérif : `git log --all -S '<valeur de test>'` et `git grep` ne trouvent rien
+- Aucune valeur de mot de passe n'est recopiée dans la doc
