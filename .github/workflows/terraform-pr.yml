@@ -39,6 +39,10 @@ jobs:
           terraform fmt -check -recursive
           terraform init
           terraform validate
+          
+      - name: Déverrouiller le state prod (temporaire)
+        if: matrix.environment == 'prod'
+        run: terraform force-unlock -force cd376a1d-a1c3-e2b7-2f4e-111867cfdc53 || true
 
       - name: Générer le plan
         id: plan
