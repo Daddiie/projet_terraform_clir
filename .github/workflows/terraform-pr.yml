@@ -24,6 +24,10 @@ jobs:
       AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
       AWS_SESSION_TOKEN: ${{ secrets.AWS_SESSION_TOKEN }}
       AWS_DEFAULT_REGION: us-east-1
+      TF_INPUT: "false"
+      TF_VAR_environment: ${{ matrix.environment }}
+      TF_VAR_owner: "ton-equipe"
+      TF_VAR_instance_type: "t3.micro"
       TF_VAR_db_password: ${{ secrets.DB_PASSWORD }}
 
     steps:
