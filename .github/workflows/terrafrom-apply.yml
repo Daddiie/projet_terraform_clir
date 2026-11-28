@@ -1,0 +1,90 @@
+name: Terraform Apply & Drift
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 1
+      matrix:
+        environment: [dev, prod] # Déploie dev en premier, puis prod si dev réussit
+
+    environment: ${{ matrix.environment }} # Bloque prod derrière l'approbation configurée sur GitHub
+
+    defaults:
+      run:
+        working-directory: envs/${{ matrix.environment }}
+
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_SESSION_TOKEN: ${{ secrets.AWS_SESSION_TOKEN }}
+      AWS_DEFAULT_REGION: us-east-1
+      TF_INPUT: "false"
+      TF_VAR_environment: ${{ matrix.environment }}
+      TF_VAR_owner: ${{ vars.OWNER }}
+      TF_VAR_instance_type: "t3.micro"
+      TF_VAR_db_password: ${{ secrets.DB_PASSWORD }}
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+
+      - name: Déployment de la clé SSH publique pour l'accès aux instances EC2
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_PUBLIC_KEY }}" > ~/.ssh/medilab.pub
+          chmod 644 ~/.ssh/medilab.pub
+
+      - name: Initialiser et générer le plan
+        run: |
+          terraform init
+          terraform plan -out=tfplan
+
+      - name: Appliquer le plan
+        run: terraform apply -auto-approve tfplan
+
+  drift:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        environment: [dev, prod] # Vérifie la dérive sur dev et prod en parallèle
+
+    defaults:
+      run:
+        working-directory: envs/${{ matrix.environment }}
+
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_SESSION_TOKEN: ${{ secrets.AWS_SESSION_TOKEN }}
+      AWS_DEFAULT_REGION: us-east-1
+      TF_INPUT: "false"
+      TF_VAR_environment: ${{ matrix.environment }}
+      TF_VAR_owner: ${{ vars.OWNER }}
+      TF_VAR_instance_type: "t3.micro"
+      TF_VAR_db_password: ${{ secrets.DB_PASSWORD }}
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+
+      - name: Déployment de la clé SSH publique pour l'accès aux instances EC2
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_PUBLIC_KEY }}" > ~/.ssh/medilab.pub
+          chmod 644 ~/.ssh/medilab.pub
+
+      - name: Détecter la dérive (drift)
+        run: |
+          terraform init
+          terraform plan -detailed-exitcode || (echo "Dérive ou erreur détectée sur ${{ matrix.environment }} !" && exit 1)
