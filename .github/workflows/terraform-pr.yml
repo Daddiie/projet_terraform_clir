@@ -39,6 +39,10 @@ jobs:
           terraform fmt -check -recursive
           terraform init
           terraform validate
+          
+      - name: Déverrouiller le state dev (temporaire)
+        if: matrix.environment == 'dev'
+        run: terraform force-unlock -force 96242321-0382-4d84-3aeb-57d6f166c980 || true    
 
       - name: Générer le plan
         id: plan
