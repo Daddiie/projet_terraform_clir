@@ -70,7 +70,7 @@ La politique que l'instance devrait avoir :
 ## Security Groups
 
 - ALB : port 80 ouvert à Internet, c'est le seul point d'entrée
-- Instances : port 80 accepté **uniquement depuis le SG de l'ALB**, par référence et pas par CIDR
+- Instances : port 80 accepté uniquement depuis le SG de l'ALB, par référence et pas par CIDR
 - Aucun port SSH ouvert sur les instances. Pour vérifier une instance, j'utilise Session Manager
 - IMDSv2 exigé sur le Launch Template
 
