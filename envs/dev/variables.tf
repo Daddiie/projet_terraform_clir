@@ -1,7 +1,7 @@
 variable "aws_region" {
   description = "Region AWS de deploiement"
   type        = string
-  default     = "eu-west-3"
+  default     = "us-east-1"
 }
 
 variable "owner" {
@@ -23,5 +23,16 @@ variable "instance_type" {
 variable "ssh_public_key_path" {
   description = "Chemin vers la cle publique SSH a deployer sur l'instance"
   type        = string
-  default     = "~/.ssh/novasphere.pub"
+  default     = "~/.ssh/medilab.pub"
+}
+
+variable "environment" {
+  description = "Nom de l'environment (dev, prod)"
+  type        = string
+}
+
+variable "instance_profile_name" {
+  description = "Profil d'instance des serveurs web"
+  type        = string
+  default     = "LabInstanceProfile"
 }
