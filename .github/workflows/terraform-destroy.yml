@@ -12,6 +12,7 @@ jobs:
     strategy:
       matrix:
         environment: [dev, prod] # Détruit dev et prod en parallèle au déclenchement manuel
+    environment: ${{ matrix.environment }} # Bloque prod derrière l'approbation configurée sur GitHub
 
     defaults:
       run:
