@@ -1,7 +1,7 @@
 							[ Internet ] 
 							     │ 
 							     ▼ 
- Application Load Balancer (ALB) ] (Subnets Publics Multi-AZ : us-east-1a &amp; us-east-1b) 
+ Application Load Balancer (ALB) ] (Subnets Publics Multi-AZ : us-east-1a, us-east-1b) 
 							     │ 
 							     ▼ 
 				[ Target Group (HTTP / Health Check sur /) ] 
